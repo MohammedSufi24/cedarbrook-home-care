@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedarbrook Home Care — In-Home Care &amp; Caregiver Careers | Twin Cities Metro, MN</title>
+  <meta name="description" content="Reliable in-home care across the Twin Cities Metro. Request a fast, privacy-first family callback or apply as a caregiver with Cedarbrook Home Care." />
+
+  <!-- Tailwind CSS via CDN (no build step required — deploy straight to Netlify or Cloudflare Pages) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              light: '#1B3F63',
+              dark: '#0A1C2E'
+            },
+            teal: {
+              DEFAULT: '#0D9488',
+              hover: '#0F766E',
+              soft: '#F0FDFA',
+              border: '#99F6E4'
+            },
+            slatebg: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 41, 66, 0.06), 0 8px 24px -10px rgba(15, 41, 66, 0.08)',
+            drawer: '-8px 0 32px rgba(15, 41, 66, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Clean geometric sans-serif font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2942;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle option button transitions */
+    .choice-btn {
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+    .choice-btn:active {
+      transform: scale(0.99);
+    }
+    .choice-btn.selected {
+      border-color: #0D9488;
+      background-color: #F0FDFA;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+    }
+
+    /* Slide-over drawer animation */
+    .drawer-backdrop {
+      transition: opacity 200ms ease;
+    }
+    .drawer-panel {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpToast {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-enter {
+      animation: slideUpToast 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Fade step transition */
+    @keyframes fadeInStep {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-enter {
+      animation: fadeInStep 200ms ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-slatebg text-navy selection:bg-teal-soft selection:text-navy">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER                                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- SVG + Text Wordmark -->
+      <a href="#top" class="flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded-md" aria-label="Cedarbrook Home Care home">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-white shadow-sm">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M12 16c-1.8-1.15-3-2.22-3-3.5a1.75 1.75 0 0 1 3-1.2 1.75 1.75 0 0 1 3 1.2c0 1.28-1.2 2.35-3 3.5Z" fill="#0D9488" stroke="#0D9488" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span id="header-agency-name" class="block text-sm font-bold tracking-tight text-navy sm:text-base">Cedarbrook Home Care</span>
+          <span id="header-location" class="hidden text-[11px] font-medium text-slate-500 sm:block">Twin Cities Metro, MN</span>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Click-to-call -->
+        <a id="header-phone-link" href="tel:6125550199" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-navy transition hover:bg-slate-100 sm:px-3 sm:text-sm" aria-label="Call Cedarbrook Home Care">
+          <svg class="h-4 w-4 shrink-0 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+          </svg>
+          <span id="header-phone-text" class="whitespace-nowrap">(612) 555-0199</span>
+        </a>
+
+        <!-- Owner Pipeline Demo Drawer Button -->
+        <button id="open-drawer-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-navy transition hover:border-teal hover:bg-teal-soft sm:px-3.5 sm:text-sm">
+          <svg class="h-4 w-4 shrink-0 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
+          <span class="hidden sm:inline">Owner Pipeline Demo</span>
+          <span class="sm:hidden">Pipeline</span>
+          <span id="pipeline-badge" class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-navy px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (TWO CLEAR DOORS)                                     -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-navy text-white">
+      <!-- Subtle geometric accent background -->
+      <div class="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
+        <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal blur-3xl"></div>
+        <div class="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sky-400/40 blur-3xl"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-teal-border backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-teal-300"></span>
+            Serving the Twin Cities Metro, MN
+          </p>
+
+          <h1 class="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Dependable in-home care, with a real coordinator calling you back fast.
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            Whether you're arranging daily support for someone you love or looking for steady, respectful caregiving shifts near home — start in under a minute.
+          </p>
+
+          <!-- Two Unmistakable Primary Doors -->
+          <div class="mt-9 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
+            <a href="#family-funnel" class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-teal px-7 py-4 text-base font-semibold text-white shadow-lg shadow-teal/25 transition hover:bg-teal-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-border focus-visible:ring-offset-2 focus-visible:ring-offset-navy">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              Request a Family Callback
+            </a>
+
+            <a href="#caregiver-funnel" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white px-7 py-4 text-base font-semibold text-navy shadow-sm transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy">
+              <svg class="h-5 w-5 shrink-0 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              Apply as a Caregiver
+            </a>
+          </div>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-3 border-t border-white/15 pt-8 sm:grid-cols-3 sm:gap-6">
+          <div class="flex items-center justify-center gap-3 text-sm text-slate-200">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-teal-300">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span class="font-medium">Local Care Coordinators</span>
+          </div>
+          <div class="flex items-center justify-center gap-3 text-sm text-slate-200">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-teal-300">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span class="font-medium">Fast Callback Guarantee</span>
+          </div>
+          <div class="flex items-center justify-center gap-3 text-sm text-slate-200">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-teal-300">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+            </span>
+            <span class="font-medium">Flexible Caregiver Shifts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. CORE SERVICES & HIRING OVERVIEW                                    -->
+    <!-- ===================================================================== -->
+    <section id="services" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal">What We Provide</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+          Practical, respectful support tailored to each home.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          We match Twin Cities families with background-checked caregivers across four core programs, and we hire reliable staff ready to work consistent schedules.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Personal Care -->
+        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-bold text-navy">Personal Care (PCA/CFSS)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Hands-on assistance with bathing, dressing, mobility, transfers, and daily hygiene while keeping routines comfortable and dignified.
+          </p>
+        </article>
+
+        <!-- Homemaking -->
+        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-bold text-navy">Homemaking</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Meal prep, laundry, light housekeeping, dishes, and grocery errands so the household stays safe, clean, and manageable week to week.
+          </p>
+        </article>
+
+        <!-- IHS -->
+        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-bold text-navy">Individualized Home Supports (IHS)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Goal-focused coaching for independent living skills, community outings, scheduling, and daily confidence under Minnesota waiver programs.
+          </p>
+        </article>
+
+        <!-- Night Supervision -->
+        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-bold text-navy">Night Supervision</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Awake overnight caregivers providing safety checks, gentle reassurance, and immediate help so families can sleep with peace of mind.
+          </p>
+        </article>
+      </div>
+
+      <!-- Accepted funding quick strip -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm">
+        <span class="font-semibold text-navy">Accepted Funding &amp; Plans:</span>
+        <div id="accepted-plans-strip" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE FUNNEL A: PHI-FREE FAMILY CALLBACK + INSURANCE CHECK   -->
+    <!-- ===================================================================== -->
+    <section id="family-funnel" class="border-t border-slate-200 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal">For Families</span>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+            Request a Fast Family Callback
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 sm:text-base">
+            Quick 4-step pre-check so a coordinator calls you prepared with the right plan options.
+          </p>
+        </div>
+
+        <!-- Privacy Notice Box -->
+        <div class="mt-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="note">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <p class="leading-relaxed">
+            <strong>Privacy Notice:</strong> For your privacy, please do not enter medical diagnoses, medications, or insurance member IDs on this form. A coordinator will discuss care details by phone.
+          </p>
+        </div>
+
+        <!-- Funnel A Card -->
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-slatebg p-6 shadow-card sm:p-8">
+          <!-- Progress Bar -->
+          <div id="fam-progress-wrap" class="mb-6">
+            <div class="mb-2 flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span id="fam-step-label">Step 1 of 4</span>
+              <span id="fam-step-pct">25%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div id="fam-progress-bar" class="h-full rounded-full bg-teal transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Step Container -->
+          <div id="fam-step-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE FUNNEL B: 4-STEP CAREGIVER SCREENING QUIZ              -->
+    <!-- ===================================================================== -->
+    <section id="caregiver-funnel" class="border-t border-slate-200 bg-slatebg py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-navy/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy">Now Hiring</span>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+            Apply as a Caregiver in 60 Seconds
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 sm:text-base">
+            Day, evening, overnight, and weekend shifts across the Twin Cities Metro. No lengthy resume upload needed to start.
+          </p>
+        </div>
+
+        <!-- Funnel B Card -->
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+          <!-- Progress Bar -->
+          <div id="cg-progress-wrap" class="mb-6">
+            <div class="mb-2 flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span id="cg-step-label">Step 1 of 4</span>
+              <span id="cg-step-pct">25%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div id="cg-progress-bar" class="h-full rounded-full bg-navy transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Step Container -->
+          <div id="cg-step-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER & COMPLIANCE BASICS                                         -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200 bg-navy text-slate-200">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
+        <div>
+          <p id="footer-agency-name" class="text-base font-bold text-white">Cedarbrook Home Care</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            In-home Personal Care, Homemaking, IHS, and Night Supervision delivered by local coordinators and caring staff.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-teal-300">Service Area &amp; Hours</p>
+          <p id="footer-location" class="mt-2 text-sm text-slate-200">Twin Cities Metro, MN</p>
+          <p class="mt-1 text-xs text-slate-400">Hennepin, Ramsey, Anoka, Dakota &amp; Washington Counties</p>
+          <p class="mt-3 text-sm text-slate-200">Office Hours: Mon–Fri, 8:00 AM – 5:30 PM CT</p>
+          <p class="text-xs text-slate-400">After-hours calls receive an automatic text-back.</p>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-teal-300">Contact &amp; Compliance</p>
+          <a id="footer-phone-link" href="tel:6125550199" class="mt-2 inline-flex items-center gap-2 text-base font-bold text-white transition hover:text-teal-300">
+            <span id="footer-phone-text">(612) 555-0199</span>
+          </a>
+          <div class="mt-4">
+            <button id="open-privacy-btn" type="button" class="text-sm font-medium text-teal-300 underline decoration-teal-300/50 underline-offset-4 transition hover:text-white">
+              Privacy Policy &amp; SMS Terms
+            </button>
+          </div>
+          <p class="mt-2 text-xs text-slate-400">
+            A2P 10DLC ready · Msg &amp; data rates may apply · Reply STOP to opt out
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p>&copy; <span id="footer-year">2026</span> <span id="footer-copy-name">Cedarbrook Home Care</span>. All rights reserved.</p>
+        <p>Demo mode uses placeholder phone &amp; sample pipeline records.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. OWNER PIPELINE DEMO DRAWER (SLIDE-OVER PANEL)                      -->
+  <!-- ===================================================================== -->
+  <div id="drawer-overlay" class="pointer-events-none fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-navy/50 opacity-0 backdrop-blur-[2px]"></div>
+
+    <!-- Panel -->
+    <aside id="drawer-panel" class="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-2xl translate-x-full flex-col bg-white shadow-drawer">
+      <!-- Drawer Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-navy px-5 py-4 text-white sm:px-6">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-teal-300">Behind-the-Scenes Automation</p>
+          <h2 id="drawer-title" class="mt-0.5 text-lg font-bold">Owner Pipeline Demo</h2>
+          <p class="mt-0.5 text-xs text-slate-300">
+            Live view of Family Callbacks &amp; Caregiver Screens routed automatically.
+          </p>
+        </div>
+        <button id="close-drawer-btn" type="button" class="rounded-lg p-2 text-slate-300 transition hover:bg-white/10 hover:text-white" aria-label="Close Owner Pipeline Drawer">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Automation Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slatebg px-5 py-3.5 sm:px-6">
+        <div class="flex items-center gap-2 text-xs">
+          <span id="webhook-status-dot" class="h-2.5 w-2.5 rounded-full bg-teal"></span>
+          <span id="webhook-status-label" class="font-medium text-slate-700">Local Demo Mode (no webhook set)</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="simulate-missed-call-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-teal px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-hover">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+              <line x1="16" x2="22" y1="2" y2="8" />
+              <line x1="22" x2="16" y1="2" y2="8" />
+            </svg>
+            Simulate Missed-Call Text-Back
+          </button>
+          <button id="clear-session-btn" type="button" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Pipeline Summary Counts -->
+      <div class="grid grid-cols-3 gap-3 border-b border-slate-200 px-5 py-3 text-center sm:px-6">
+        <div class="rounded-lg bg-slate-50 px-2 py-2">
+          <p id="stat-total" class="text-lg font-bold text-navy">0</p>
+          <p class="text-[11px] font-medium text-slate-500">Session Leads</p>
+        </div>
+        <div class="rounded-lg bg-teal-soft px-2 py-2">
+          <p id="stat-priority" class="text-lg font-bold text-teal">0</p>
+          <p class="text-[11px] font-medium text-slate-600">Priority / Qualified</p>
+        </div>
+        <div class="rounded-lg bg-slate-50 px-2 py-2">
+          <p id="stat-hold" class="text-lg font-bold text-slate-700">0</p>
+          <p class="text-[11px] font-medium text-slate-500">Verify / Hold</p>
+        </div>
+      </div>
+
+      <!-- Live Pipeline Table/List -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 sm:px-6">
+        <p class="mb-3 text-xs text-slate-500">
+          Submit either funnel on the page to watch new leads appear instantly at the top. Two sample rows are pre-loaded below for illustration.
+        </p>
+
+        <div id="pipeline-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Drawer Footer Developer Note -->
+      <div class="border-t border-slate-200 bg-slatebg px-5 py-3 text-xs text-slate-500 sm:px-6">
+        To connect Make, Zapier, n8n, or GoHighLevel: paste your HTTPS webhook endpoint into <code class="rounded bg-slate-200 px-1 py-0.5 font-mono text-[11px] text-navy">CONFIG.WEBHOOK_URL</code> at the top of the script.
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRIVACY POLICY & SMS TERMS MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div id="privacy-backdrop" class="absolute inset-0 bg-navy/60 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h3 id="privacy-modal-title" class="text-lg font-bold text-navy">Privacy Policy &amp; SMS Terms</h3>
+          <p class="mt-0.5 text-xs text-slate-500">A2P 10DLC &amp; PHI-Free Intake Disclosure</p>
+        </div>
+        <button id="close-privacy-btn" type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-navy" aria-label="Close Privacy Policy modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+        <div>
+          <h4 class="font-semibold text-navy">1. No Sensitive Health Information Online</h4>
+          <p class="mt-1">
+            Our online callback form is intentionally designed to avoid Protected Health Information (PHI). Please do not submit medical diagnoses, medications, Social Security numbers, or insurance member IDs through this website. Care details are collected only by phone with a coordinator.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-navy">2. SMS &amp; Messaging Terms (A2P 10DLC)</h4>
+          <p class="mt-1">
+            By providing your phone number and submitting a callback request or caregiver application, you consent to receive transactional text messages from <span id="modal-agency-name" class="font-semibold">Cedarbrook Home Care</span> regarding your callback window, missed-call follow-ups, or interview scheduling.
+          </p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-slate-600">
+            <li>Message frequency varies based on your inquiry (typically 1–3 messages).</li>
+            <li><strong>Message and data rates may apply.</strong></li>
+            <li>Reply <strong>STOP</strong> at any time to opt out of SMS messages.</li>
+            <li>Reply <strong>HELP</strong> for assistance or call <span id="modal-phone-text" class="font-medium">(612) 555-0199</span>.</li>
+            <li>SMS consent is never sold or shared with third parties for marketing.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-navy">3. Local Demo Notice</h4>
+          <p class="mt-1 text-slate-600">
+            In this preview, all form submissions stay inside your browser session memory unless an agency configures a live endpoint in <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">CONFIG.WEBHOOK_URL</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end border-t border-slate-200 pt-4">
+        <button id="privacy-done-btn" type="button" class="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-light">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST / PHONE NOTIFICATION CONTAINER                                  -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 left-4 right-4 z-[60] flex flex-col items-center gap-2 sm:left-auto sm:right-6 sm:max-w-sm sm:items-end" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION CONFIGURATION & VANILLA JAVASCRIPT                        -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+     * CONFIG — SWAP AGENCY DETAILS & ADD YOUR REAL WEBHOOK URL HERE
+     * ---------------------------------------------------------------------
+     * 1. Change AGENCY_NAME, LOCATION, PHONE_DISPLAY, and PHONE_TEL.
+     * 2. Update ACCEPTED_PLANS to match your agency's active payers.
+     * 3. Paste a live HTTPS webhook (Make, Zapier, n8n, GoHighLevel, etc.)
+     *    into WEBHOOK_URL. Leave as "" for clean local demo mode.
+     * ===================================================================== */
+    const CONFIG = {
+      AGENCY_NAME: 'Cedarbrook Home Care',
+      LOCATION: 'Twin Cities Metro, MN',
+      BRAND_COLORS: {
+        navy: '#0F2942',
+        teal: '#0D9488',
+        slate: '#F8FAFC',
+        white: '#FFFFFF'
+      },
+      PHONE_DISPLAY: '(612) 555-0199',
+      PHONE_TEL: 'tel:6125550199',
+      ACCEPTED_PLANS: [
+        'Medicaid / MA',
+        'UCare',
+        'Blue Plus',
+        'HealthPartners',
+        'Private Pay',
+        'Waiver Programs'
+      ],
+      OUT_OF_NETWORK_OPTION: 'Other / Out-of-Network Plan',
+      NOT_SURE_OPTION: 'Not Sure Yet',
+      WEBHOOK_URL: '' // Empty string = local demo mode (console log + Owner Pipeline Drawer)
+    };
+
+    /* =====================================================================
+     * STATE
+     * ===================================================================== */
+    const state = {
+      family: {
+        step: 1,
+        careFor: '',
+        funding: '',
+        supports: [],
+        name: '',
+        phone: '',
+        window: '',
+        submittedLeadId: null,
+        privatePayInterest: false
+      },
+      caregiver: {
+        step: 1,
+        shifts: [],
+        transportation: '',
+        experience: '',
+        name: '',
+        phone: '',
+        submittedLeadId: null
+      },
+      pipeline: [
+        {
+          id: 'sample-fam-1',
+          isSample: true,
+          timestamp: 'Today, 9:14 AM',
+          type: 'Family',
+          name: 'Sample: Margaret D.',
+          phone: '(612) 555-0124',
+          fitTag: 'Priority Callback',
+          status: 'SMS Sent',
+          detail: 'Parent/Spouse · UCare · Morning callback',
+          notes: ''
+        },
+        {
+          id: 'sample-cg-1',
+          isSample: true,
+          timestamp: 'Today, 10:02 AM',
+          type: 'Caregiver',
+          name: 'Sample: David K.',
+          phone: '(651) 555-0177',
+          fitTag: 'Qualified Caregiver',
+          status: 'SMS Sent',
+          detail: 'Days, Weekends · Current PCA/CNA · Has transport',
+          notes: ''
+        }
+      ],
+      sessionLeadCount: 0
+    };
+
+    /* =====================================================================
+     * HELPERS
+     * ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTimestamp() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function formatPhoneDisplay(raw) {
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 10) {
+        return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      }
+      if (digits.length === 11 && digits.startsWith('1')) {
+        return `(${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+      }
+      return raw.trim();
+    }
+
+    function getBadgeClasses(tag) {
+      switch (tag) {
+        case 'Priority Callback':
+        case 'Qualified Caregiver':
+          return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        case 'Needs Verification':
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'Out-of-Network':
+          return 'bg-rose-50 text-rose-800 border-rose-200';
+        case 'Hold / Waitlist':
+          return 'bg-slate-100 text-slate-700 border-slate-300';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function getStatusClasses(status) {
+      switch (status) {
+        case 'SMS Sent':
+          return 'bg-teal-soft text-teal border-teal-border';
+        case 'Waitlisted':
+          return 'bg-slate-100 text-slate-600 border-slate-200';
+        default:
+          return 'bg-sky-50 text-sky-800 border-sky-200';
+      }
+    }
+
+    /* =====================================================================
+     * WEBHOOK INTEGRATION (LOCAL DEMO SAFE)
+     * ===================================================================== */
+    async function sendToWebhook(payload) {
+      const enriched = {
+        agency: CONFIG.AGENCY_NAME,
+        location: CONFIG.LOCATION,
+        sentAt: new Date().toISOString(),
+        ...payload
+      };
+
+      if (!CONFIG.WEBHOOK_URL || !CONFIG.WEBHOOK_URL.trim()) {
+        console.info('[Cedarbrook Demo Mode] Payload captured locally (no WEBHOOK_URL set):', enriched);
+        return { ok: true, mode: 'demo' };
+      }
+
+      try {
+        const res = await fetch(CONFIG.WEBHOOK_URL.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(enriched)
+        });
+        console.info('[Cedarbrook Webhook] Sent status:', res.status, enriched);
+        return { ok: res.ok, mode: 'live', status: res.status };
+      } catch (err) {
+        console.warn('[Cedarbrook Webhook] Error sending payload (still saved in local pipeline):', err);
+        return { ok: false, mode: 'live', error: err.message };
+      }
+    }
+
+    /* =====================================================================
+     * HYDRATE BRANDING FROM CONFIG
+     * ===================================================================== */
+    function applyConfigToDOM() {
+      document.getElementById('header-agency-name').textContent = CONFIG.AGENCY_NAME;
+      document.getElementById('header-location').textContent = CONFIG.LOCATION;
+      document.getElementById('header-phone-text').textContent = CONFIG.PHONE_DISPLAY;
+      document.getElementById('header-phone-link').href = CONFIG.PHONE_TEL;
+
+      document.getElementById('footer-agency-name').textContent = CONFIG.AGENCY_NAME;
+      document.getElementById('footer-copy-name').textContent = CONFIG.AGENCY_NAME;
+      document.getElementById('footer-location').textContent = CONFIG.LOCATION;
+      document.getElementById('footer-phone-text').textContent = CONFIG.PHONE_DISPLAY;
+      document.getElementById('footer-phone-link').href = CONFIG.PHONE_TEL;
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+      document.getElementById('modal-agency-name').textContent = CONFIG.AGENCY_NAME;
+      document.getElementById('modal-phone-text').textContent = CONFIG.PHONE_DISPLAY;
+
+      // Webhook indicator
+      const dot = document.getElementById('webhook-status-dot');
+      const label = document.getElementById('webhook-status-label');
+      if (CONFIG.WEBHOOK_URL && CONFIG.WEBHOOK_URL.trim()) {
+        dot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-500';
+        label.textContent = 'Live Webhook Connected';
+      } else {
+        dot.className = 'h-2.5 w-2.5 rounded-full bg-teal';
+        label.textContent = 'Local Demo Mode (no webhook set)';
+      }
+
+      // Accepted plans strip
+      const strip = document.getElementById('accepted-plans-strip');
+      strip.innerHTML = CONFIG.ACCEPTED_PLANS.map(
+        (plan) => `<span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">${escapeHtml(plan)}</span>`
+      ).join('');
+    }
+
+    /* =====================================================================
+     * FUNNEL A: PHI-FREE FAMILY CALLBACK + INSURANCE PRE-CHECK
+     * ===================================================================== */
+    function renderFamilyFunnel() {
+      const container = document.getElementById('fam-step-container');
+      const progressWrap = document.getElementById('fam-progress-wrap');
+      const stepLabel = document.getElementById('fam-step-label');
+      const stepPct = document.getElementById('fam-step-pct');
+      const progressBar = document.getElementById('fam-progress-bar');
+
+      const f = state.family;
+
+      if (f.step === 'done') {
+        progressWrap.classList.add('hidden');
+        const isOON = f.funding === CONFIG.OUT_OF_NETWORK_OPTION;
+        const fitTag = isOON
+          ? 'Out-of-Network'
+          : f.funding === CONFIG.NOT_SURE_OPTION
+            ? 'Needs Verification'
+            : 'Priority Callback';
+
+        const smsBody = `Thanks ${escapeHtml(f.name)}, a ${escapeHtml(CONFIG.AGENCY_NAME)} coordinator will call you during your ${escapeHtml(f.window)} window.`;
+
+        container.innerHTML = `
+          <div class="step-enter space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full ${isOON ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                  ${isOON
+                    ? `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`
+                    : `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+                  }
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold text-navy">${isOON ? 'Thank You — Plan Coverage Update' : 'Callback Request Received'}</h3>
+                  <p class="text-xs font-medium text-slate-500">Added to Owner Pipeline Demo Drawer</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${getBadgeClasses(fitTag)}">
+                ${escapeHtml(fitTag)}
+              </span>
+            </div>
+
+            ${isOON ? `
+              <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-700">
+                <p>
+                  We aren't currently in-network with that specific plan, so we can't bill it directly right now. However, many Twin Cities families choose flexible <strong>Private Pay</strong> hours or ask our team about qualifying Minnesota waiver options.
+                </p>
+                <label class="mt-4 flex cursor-pointer items-center gap-3 rounded-xl border ${f.privatePayInterest ? 'border-teal bg-teal-soft' : 'border-slate-200 bg-slate-50'} p-3.5 transition hover:border-teal">
+                  <input id="private-pay-toggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-teal accent-[#0D9488]" ${f.privatePayInterest ? 'checked' : ''} />
+                  <span class="text-sm font-semibold text-navy">I'm interested in learning about Private Pay options</span>
+                </label>
+                <p class="mt-2 text-xs text-slate-500">
+                  Checking this box updates your note &amp; priority flag inside the Owner Pipeline Demo drawer in real time.
+                </p>
+              </div>
+            ` : `
+              <div class="rounded-xl border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Instant SMS Preview</p>
+                <div class="mt-3 flex items-end gap-2.5">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-bold text-white">CH</div>
+                  <div class="max-w-md rounded-2xl rounded-bl-sm bg-teal px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
+                    ${smsBody}
+                  </div>
+                </div>
+                <p class="mt-2 pl-10 text-[11px] text-slate-400">Delivered to ${escapeHtml(formatPhoneDisplay(f.phone))} · Reply STOP to opt out</p>
+              </div>
+            `}
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+              <button id="fam-open-pipeline-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal transition hover:text-teal-hover">
+                View in Owner Pipeline Drawer
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button id="fam-reset-btn" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-100">
+                Start Over
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('fam-reset-btn').addEventListener('click', resetFamilyFunnel);
+        document.getElementById('fam-open-pipeline-btn').addEventListener('click', openDrawer);
+
+        const ppToggle = document.getElementById('private-pay-toggle');
+        if (ppToggle) {
+          ppToggle.addEventListener('change', (e) => {
+            f.privatePayInterest = e.target.checked;
+            updatePrivatePayInPipeline(f.submittedLeadId, f.privatePayInterest);
+            renderFamilyFunnel();
+            showToast(
+              f.privatePayInterest ? 'Private Pay Interest Saved' : 'Private Pay Interest Removed',
+              f.privatePayInterest
+                ? 'Owner Pipeline drawer updated with Private Pay interest note.'
+                : 'Private Pay note cleared from this lead record.',
+              'info'
+            );
+          });
+        }
+        return;
+      }
+
+      progressWrap.classList.remove('hidden');
+      const pct = f.step * 25;
+      stepLabel.textContent = `Step ${f.step} of 4`;
+      stepPct.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+
+      if (f.step === 1) {
+        const options = ['Parent/Spouse', 'Myself', 'Child', 'Other'];
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">Who is care for?</h3>
+            <p class="mt-1 text-sm text-slate-500">Select one option to continue.</p>
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              ${options.map((opt) => `
+                <button type="button" data-fam-carefor="${escapeHtml(opt)}" class="choice-btn ${f.careFor === opt ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-4 text-left text-sm font-semibold text-navy hover:border-teal">
+                  <span>${escapeHtml(opt)}</span>
+                  <span class="h-4 w-4 rounded-full border-2 ${f.careFor === opt ? 'border-teal bg-teal' : 'border-slate-300'}"></span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-fam-carefor]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            f.careFor = btn.dataset.famCarefor;
+            f.step = 2;
+            renderFamilyFunnel();
+          });
+        });
+      } else if (f.step === 2) {
+        const options = [...CONFIG.ACCEPTED_PLANS, CONFIG.OUT_OF_NETWORK_OPTION, CONFIG.NOT_SURE_OPTION];
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">Funding or Insurance Pre-Check</h3>
+            <p class="mt-1 text-sm text-slate-500">No member ID needed — just pick the closest match.</p>
+            <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              ${options.map((opt) => `
+                <button type="button" data-fam-funding="${escapeHtml(opt)}" class="choice-btn ${f.funding === opt ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-semibold text-navy hover:border-teal">
+                  <span>${escapeHtml(opt)}</span>
+                  <span class="h-4 w-4 shrink-0 rounded-full border-2 ${f.funding === opt ? 'border-teal bg-teal' : 'border-slate-300'}"></span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <button id="fam-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-fam-funding]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            f.funding = btn.dataset.famFunding;
+            f.step = 3;
+            renderFamilyFunnel();
+          });
+        });
+        document.getElementById('fam-back-btn').addEventListener('click', () => {
+          f.step = 1;
+          renderFamilyFunnel();
+        });
+      } else if (f.step === 3) {
+        const supports = ['Personal Care', 'Homemaking', 'Night Supervision', 'Companionship'];
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">What general support is needed?</h3>
+            <p class="mt-1 text-sm text-slate-500">Choose all that apply (no medical details needed).</p>
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              ${supports.map((opt) => {
+                const isSelected = f.supports.includes(opt);
+                return `
+                  <button type="button" data-fam-support="${escapeHtml(opt)}" class="choice-btn ${isSelected ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-4 text-left text-sm font-semibold text-navy hover:border-teal">
+                    <span>${escapeHtml(opt)}</span>
+                    <span class="flex h-5 w-5 items-center justify-center rounded border ${isSelected ? 'border-teal bg-teal text-white' : 'border-slate-300 bg-white'}">
+                      ${isSelected ? '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <p id="fam-step3-error" class="mt-3 hidden text-xs font-medium text-rose-600">Please pick at least one type of support.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <button id="fam-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+              <button id="fam-next-btn" type="button" class="rounded-xl bg-teal px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-hover">
+                Continue &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-fam-support]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.famSupport;
+            if (f.supports.includes(val)) {
+              f.supports = f.supports.filter((item) => item !== val);
+            } else {
+              f.supports.push(val);
+            }
+            renderFamilyFunnel();
+          });
+        });
+        document.getElementById('fam-back-btn').addEventListener('click', () => {
+          f.step = 2;
+          renderFamilyFunnel();
+        });
+        document.getElementById('fam-next-btn').addEventListener('click', () => {
+          if (f.supports.length === 0) {
+            document.getElementById('fam-step3-error').classList.remove('hidden');
+            return;
+          }
+          f.step = 4;
+          renderFamilyFunnel();
+        });
+      } else if (f.step === 4) {
+        const windows = ['Morning', 'Afternoon', 'Evening'];
+        container.innerHTML = `
+          <form id="fam-contact-form" class="step-enter space-y-4" novalidate>
+            <div>
+              <h3 class="text-lg font-bold text-navy sm:text-xl">Where should our coordinator call you?</h3>
+              <p class="mt-1 text-sm text-slate-500">Pick your best callback window and we'll confirm by text.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="fam-name" class="block text-xs font-semibold text-navy">Your Name</label>
+                <input id="fam-name" type="text" required value="${escapeHtml(f.name)}" placeholder="e.g., Jordan Ellis" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20" />
+              </div>
+              <div>
+                <label for="fam-phone" class="block text-xs font-semibold text-navy">Phone Number</label>
+                <input id="fam-phone" type="tel" required value="${escapeHtml(f.phone)}" placeholder="(612) 555-0148" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20" />
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-navy">Best Callback Window</span>
+              <div class="mt-2 grid grid-cols-3 gap-2.5">
+                ${windows.map((w) => `
+                  <button type="button" data-fam-window="${w}" class="choice-btn ${f.window === w ? 'selected' : ''} rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-navy hover:border-teal">
+                    ${w}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <p id="fam-step4-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+            <div class="flex items-center justify-between pt-2">
+              <button id="fam-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+              <button type="submit" class="rounded-xl bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-hover">
+                Request Fast Callback
+              </button>
+            </div>
+          </form>
+        `;
+
+        container.querySelectorAll('[data-fam-window]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            f.name = document.getElementById('fam-name').value;
+            f.phone = document.getElementById('fam-phone').value;
+            f.window = btn.dataset.famWindow;
+            renderFamilyFunnel();
+          });
+        });
+
+        document.getElementById('fam-back-btn').addEventListener('click', () => {
+          f.name = document.getElementById('fam-name').value;
+          f.phone = document.getElementById('fam-phone').value;
+          f.step = 3;
+          renderFamilyFunnel();
+        });
+
+        document.getElementById('fam-contact-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('fam-name').value.trim();
+          const phoneVal = document.getElementById('fam-phone').value.trim();
+          const errEl = document.getElementById('fam-step4-error');
+
+          if (!nameVal) {
+            errEl.textContent = 'Please enter your name.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (phoneVal.replace(/\D/g, '').length < 7) {
+            errEl.textContent = 'Please enter a valid phone number.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (!f.window) {
+            errEl.textContent = 'Please choose your best callback window.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          f.name = nameVal;
+          f.phone = phoneVal;
+
+          const isOON = f.funding === CONFIG.OUT_OF_NETWORK_OPTION;
+          const isUnsure = f.funding === CONFIG.NOT_SURE_OPTION;
+          const fitTag = isOON ? 'Out-of-Network' : isUnsure ? 'Needs Verification' : 'Priority Callback';
+          const status = isOON ? 'New' : 'SMS Sent';
+
+          const leadId = 'fam-' + Date.now();
+          f.submittedLeadId = leadId;
+          f.privatePayInterest = false;
+
+          const leadRecord = {
+            id: leadId,
+            isSample: false,
+            timestamp: formatTimestamp(),
+            type: 'Family',
+            name: f.name,
+            phone: formatPhoneDisplay(f.phone),
+            fitTag,
+            status,
+            detail: `${f.careFor} · ${f.funding} · ${f.supports.join(', ')} · ${f.window} window`,
+            notes: ''
+          };
+
+          state.pipeline.unshift(leadRecord);
+          state.sessionLeadCount += 1;
+          updatePipelineUI();
+
+          await sendToWebhook({
+            event: 'family_callback_submitted',
+            lead: leadRecord
+          });
+
+          f.step = 'done';
+          renderFamilyFunnel();
+          showToast(
+            'New Family Lead Routed',
+            `${f.name} tagged "${fitTag}" in the Owner Pipeline.`,
+            'success'
+          );
+        });
+      }
+    }
+
+    function resetFamilyFunnel() {
+      state.family = {
+        step: 1,
+        careFor: '',
+        funding: '',
+        supports: [],
+        name: '',
+        phone: '',
+        window: '',
+        submittedLeadId: null,
+        privatePayInterest: false
+      };
+      renderFamilyFunnel();
+    }
+
+    function updatePrivatePayInPipeline(leadId, interested) {
+      const lead = state.pipeline.find((item) => item.id === leadId);
+      if (!lead) return;
+      lead.notes = interested ? 'Interested in Private Pay' : '';
+      lead.status = interested ? 'New' : 'New';
+      updatePipelineUI();
+      sendToWebhook({
+        event: 'family_private_pay_interest_updated',
+        leadId,
+        privatePayInterest: interested,
+        updatedTag: lead.fitTag
+      });
+    }
+
+    /* =====================================================================
+     * FUNNEL B: 4-STEP CAREGIVER SCREENING QUIZ
+     * ===================================================================== */
+    function renderCaregiverFunnel() {
+      const container = document.getElementById('cg-step-container');
+      const progressWrap = document.getElementById('cg-progress-wrap');
+      const stepLabel = document.getElementById('cg-step-label');
+      const stepPct = document.getElementById('cg-step-pct');
+      const progressBar = document.getElementById('cg-progress-bar');
+
+      const c = state.caregiver;
+
+      if (c.step === 'done') {
+        progressWrap.classList.add('hidden');
+        const qualified = c.transportation === 'Yes';
+        const fitTag = qualified ? 'Qualified Caregiver' : 'Hold / Waitlist';
+
+        container.innerHTML = `
+          <div class="step-enter space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full ${qualified ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}">
+                  ${qualified
+                    ? `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+                    : `<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+                  }
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold text-navy">${qualified ? "You're a Match!" : 'Thanks for Applying'}</h3>
+                  <p class="text-xs font-medium text-slate-500">Added to Owner Pipeline Demo Drawer</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${getBadgeClasses(fitTag)}">
+                ${escapeHtml(fitTag)}
+              </span>
+            </div>
+
+            ${qualified ? `
+              <div class="rounded-xl border border-slate-200 bg-slatebg p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Instant SMS Interview Link Preview</p>
+                <div class="mt-3 flex items-end gap-2.5">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-bold text-white">CH</div>
+                  <div class="max-w-md rounded-2xl rounded-bl-sm bg-navy px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
+                    Hi ${escapeHtml(c.name)}! Thanks for applying with ${escapeHtml(CONFIG.AGENCY_NAME)}. You're a great match for our ${escapeHtml(c.shifts.join('/'))} shifts. Pick a 10-min phone interview slot here: <span class="underline decoration-teal-300">cedarbrook-demo.example/interview</span>
+                  </div>
+                </div>
+                <p class="mt-2 pl-10 text-[11px] text-slate-400">Delivered to ${escapeHtml(formatPhoneDisplay(c.phone))} · Reply STOP to opt out</p>
+              </div>
+            ` : `
+              <div class="rounded-xl border border-slate-200 bg-slatebg p-4 text-sm leading-relaxed text-slate-700">
+                <p>
+                  Thank you for your interest in joining <strong>${escapeHtml(CONFIG.AGENCY_NAME)}</strong>. Right now our active Twin Cities openings require reliable personal transportation between client homes.
+                </p>
+                <p class="mt-2">
+                  We've placed your application on our <strong>Hold / Waitlist</strong> list so we can reach out first when transit-accessible or single-location shifts open up.
+                </p>
+              </div>
+            `}
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+              <button id="cg-open-pipeline-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal transition hover:text-teal-hover">
+                View in Owner Pipeline Drawer
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button id="cg-reset-btn" type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-100">
+                Start Over
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('cg-reset-btn').addEventListener('click', resetCaregiverFunnel);
+        document.getElementById('cg-open-pipeline-btn').addEventListener('click', openDrawer);
+        return;
+      }
+
+      progressWrap.classList.remove('hidden');
+      const pct = c.step * 25;
+      stepLabel.textContent = `Step ${c.step} of 4`;
+      stepPct.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+
+      if (c.step === 1) {
+        const shifts = ['Days', 'Evenings', 'Overnights', 'Weekends'];
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">Which shifts work best for you?</h3>
+            <p class="mt-1 text-sm text-slate-500">Select all that apply.</p>
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              ${shifts.map((opt) => {
+                const isSelected = c.shifts.includes(opt);
+                return `
+                  <button type="button" data-cg-shift="${opt}" class="choice-btn ${isSelected ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-slatebg px-4 py-4 text-left text-sm font-semibold text-navy hover:border-teal">
+                    <span>${opt}</span>
+                    <span class="flex h-5 w-5 items-center justify-center rounded border ${isSelected ? 'border-teal bg-teal text-white' : 'border-slate-300 bg-white'}">
+                      ${isSelected ? '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <p id="cg-step1-error" class="mt-3 hidden text-xs font-medium text-rose-600">Please pick at least one preferred shift.</p>
+            <div class="mt-6 flex justify-end">
+              <button id="cg-next-btn" type="button" class="rounded-xl bg-navy px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-light">
+                Continue &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-cg-shift]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.cgShift;
+            if (c.shifts.includes(val)) {
+              c.shifts = c.shifts.filter((item) => item !== val);
+            } else {
+              c.shifts.push(val);
+            }
+            renderCaregiverFunnel();
+          });
+        });
+        document.getElementById('cg-next-btn').addEventListener('click', () => {
+          if (c.shifts.length === 0) {
+            document.getElementById('cg-step1-error').classList.remove('hidden');
+            return;
+          }
+          c.step = 2;
+          renderCaregiverFunnel();
+        });
+      } else if (c.step === 2) {
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">Do you have reliable transportation within the Twin Cities service area?</h3>
+            <p class="mt-1 text-sm text-slate-500">Helps us match you quickly with active client homes.</p>
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button type="button" data-cg-trans="Yes" class="choice-btn ${c.transportation === 'Yes' ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-slatebg px-5 py-4 text-left text-sm font-semibold text-navy hover:border-teal">
+                <span>Yes — reliable transportation</span>
+                <span class="h-4 w-4 rounded-full border-2 ${c.transportation === 'Yes' ? 'border-teal bg-teal' : 'border-slate-300'}"></span>
+              </button>
+              <button type="button" data-cg-trans="No" class="choice-btn ${c.transportation === 'No' ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-slatebg px-5 py-4 text-left text-sm font-semibold text-navy hover:border-teal">
+                <span>No — not right now</span>
+                <span class="h-4 w-4 rounded-full border-2 ${c.transportation === 'No' ? 'border-teal bg-teal' : 'border-slate-300'}"></span>
+              </button>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <button id="cg-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-cg-trans]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            c.transportation = btn.dataset.cgTrans;
+            c.step = 3;
+            renderCaregiverFunnel();
+          });
+        });
+        document.getElementById('cg-back-btn').addEventListener('click', () => {
+          c.step = 1;
+          renderCaregiverFunnel();
+        });
+      } else if (c.step === 3) {
+        const expOptions = [
+          { label: 'Current PCA/CNA', sub: 'Active certification or registration' },
+          { label: 'Prior Caregiving', sub: 'Experience helping family or clients' },
+          { label: 'Willing to Train', sub: 'Dependable and ready to learn' }
+        ];
+        container.innerHTML = `
+          <div class="step-enter">
+            <h3 class="text-lg font-bold text-navy sm:text-xl">Experience or Certification</h3>
+            <p class="mt-1 text-sm text-slate-500">Pick whichever best describes your background.</p>
+            <div class="mt-5 grid grid-cols-1 gap-3">
+              ${expOptions.map((opt) => `
+                <button type="button" data-cg-exp="${escapeHtml(opt.label)}" class="choice-btn ${c.experience === opt.label ? 'selected' : ''} flex items-center justify-between rounded-xl border border-slate-200 bg-slatebg px-4 py-4 text-left hover:border-teal">
+                  <div>
+                    <span class="block text-sm font-semibold text-navy">${escapeHtml(opt.label)}</span>
+                    <span class="block text-xs text-slate-500">${escapeHtml(opt.sub)}</span>
+                  </div>
+                  <span class="h-4 w-4 shrink-0 rounded-full border-2 ${c.experience === opt.label ? 'border-teal bg-teal' : 'border-slate-300'}"></span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <button id="cg-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-cg-exp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            c.experience = btn.dataset.cgExp;
+            c.step = 4;
+            renderCaregiverFunnel();
+          });
+        });
+        document.getElementById('cg-back-btn').addEventListener('click', () => {
+          c.step = 2;
+          renderCaregiverFunnel();
+        });
+      } else if (c.step === 4) {
+        container.innerHTML = `
+          <form id="cg-contact-form" class="step-enter space-y-4" novalidate>
+            <div>
+              <h3 class="text-lg font-bold text-navy sm:text-xl">Almost done — where should we text you?</h3>
+              <p class="mt-1 text-sm text-slate-500">Qualified applicants receive an instant interview scheduling text.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="cg-name" class="block text-xs font-semibold text-navy">Full Name</label>
+                <input id="cg-name" type="text" required value="${escapeHtml(c.name)}" placeholder="e.g., Samira Hassan" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slatebg px-3.5 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/20" />
+              </div>
+              <div>
+                <label for="cg-phone" class="block text-xs font-semibold text-navy">Mobile Number</label>
+                <input id="cg-phone" type="tel" required value="${escapeHtml(c.phone)}" placeholder="(651) 555-0182" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slatebg px-3.5 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/20" />
+              </div>
+            </div>
+
+            <p id="cg-step4-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+            <div class="flex items-center justify-between pt-2">
+              <button id="cg-back-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200/60 hover:text-navy">
+                &larr; Back
+              </button>
+              <button type="submit" class="rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-light">
+                Submit Quick Application
+              </button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById('cg-back-btn').addEventListener('click', () => {
+          c.name = document.getElementById('cg-name').value;
+          c.phone = document.getElementById('cg-phone').value;
+          c.step = 3;
+          renderCaregiverFunnel();
+        });
+
+        document.getElementById('cg-contact-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('cg-name').value.trim();
+          const phoneVal = document.getElementById('cg-phone').value.trim();
+          const errEl = document.getElementById('cg-step4-error');
+
+          if (!nameVal) {
+            errEl.textContent = 'Please enter your full name.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (phoneVal.replace(/\D/g, '').length < 7) {
+            errEl.textContent = 'Please enter a valid mobile number.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          c.name = nameVal;
+          c.phone = phoneVal;
+
+          const qualified = c.transportation === 'Yes';
+          const fitTag = qualified ? 'Qualified Caregiver' : 'Hold / Waitlist';
+          const status = qualified ? 'SMS Sent' : 'Waitlisted';
+
+          const leadId = 'cg-' + Date.now();
+          c.submittedLeadId = leadId;
+
+          const leadRecord = {
+            id: leadId,
+            isSample: false,
+            timestamp: formatTimestamp(),
+            type: 'Caregiver',
+            name: c.name,
+            phone: formatPhoneDisplay(c.phone),
+            fitTag,
+            status,
+            detail: `${c.shifts.join(', ')} · ${c.experience} · Transport: ${c.transportation}`,
+            notes: ''
+          };
+
+          state.pipeline.unshift(leadRecord);
+          state.sessionLeadCount += 1;
+          updatePipelineUI();
+
+          await sendToWebhook({
+            event: 'caregiver_application_submitted',
+            lead: leadRecord
+          });
+
+          c.step = 'done';
+          renderCaregiverFunnel();
+          showToast(
+            qualified ? 'Qualified Caregiver Matched' : 'Application Added to Waitlist',
+            `${c.name} tagged "${fitTag}" in the Owner Pipeline.`,
+            qualified ? 'success' : 'info'
+          );
+        });
+      }
+    }
+
+    function resetCaregiverFunnel() {
+      state.caregiver = {
+        step: 1,
+        shifts: [],
+        transportation: '',
+        experience: '',
+        name: '',
+        phone: '',
+        submittedLeadId: null
+      };
+      renderCaregiverFunnel();
+    }
+
+    /* =====================================================================
+     * OWNER PIPELINE DEMO DRAWER
+     * ===================================================================== */
+    function updatePipelineUI() {
+      document.getElementById('pipeline-badge').textContent = String(state.sessionLeadCount);
+
+      const priorityCount = state.pipeline.filter(
+        (item) => item.fitTag === 'Priority Callback' || item.fitTag === 'Qualified Caregiver'
+      ).length;
+      const holdCount = state.pipeline.filter(
+        (item) => item.fitTag === 'Needs Verification' || item.fitTag === 'Hold / Waitlist' || item.fitTag === 'Out-of-Network'
+      ).length;
+
+      document.getElementById('stat-total').textContent = String(state.sessionLeadCount);
+      document.getElementById('stat-priority').textContent = String(priorityCount);
+      document.getElementById('stat-hold').textContent = String(holdCount);
+
+      const listEl = document.getElementById('pipeline-list');
+      if (state.pipeline.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center">
+            <p class="text-sm font-semibold text-navy">No leads yet in this session</p>
+            <p class="mt-1 text-xs text-slate-500">Submit either funnel to watch automatic tagging and SMS previews appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.pipeline.map((lead) => `
+        <div class="rounded-xl border ${lead.isSample ? 'border-slate-200 bg-slate-50/70' : 'border-slate-200 bg-white shadow-sm'} p-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-navy">${escapeHtml(lead.name)}</span>
+                <span class="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-700">
+                  ${escapeHtml(lead.type)}
+                </span>
+                ${lead.isSample ? '<span class="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-500">Sample</span>' : ''}
+              </div>
+              <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(lead.timestamp)} · ${escapeHtml(lead.phone)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${getBadgeClasses(lead.fitTag)}">
+                ${escapeHtml(lead.fitTag)}
+              </span>
+              <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${getStatusClasses(lead.status)}">
+                ${escapeHtml(lead.status)}
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-2.5 text-xs leading-relaxed text-slate-600">${escapeHtml(lead.detail)}</p>
+
+          ${lead.notes ? `
+            <div class="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-teal-border bg-teal-soft px-2.5 py-1 text-xs font-semibold text-teal">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              ${escapeHtml(lead.notes)}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function openDrawer() {
+      const overlay = document.getElementById('drawer-overlay');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+      overlay.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawer-overlay');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden', 'pointer-events-none');
+      }, 260);
+    }
+
+    /* =====================================================================
+     * PRIVACY MODAL
+     * ===================================================================== */
+    function openPrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =====================================================================
+     * REALISTIC PHONE NOTIFICATION / TOAST SYSTEM
+     * ===================================================================== */
+    function showToast(title, message, tone = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent =
+        tone === 'sms'
+          ? 'border-teal bg-navy text-white'
+          : tone === 'success'
+            ? 'border-emerald-200 bg-white text-navy'
+            : 'border-slate-200 bg-white text-navy';
+
+      toast.className = `toast-enter pointer-events-auto w-full rounded-2xl border p-4 shadow-xl ${accent}`;
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${tone === 'sms' ? 'bg-teal text-white' : tone === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-teal-soft text-teal'}">
+            ${tone === 'sms'
+              ? '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+              : '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            }
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold uppercase tracking-wider ${tone === 'sms' ? 'text-teal-300' : 'text-slate-500'}">${escapeHtml(title)}</p>
+            <p class="mt-1 text-xs leading-relaxed ${tone === 'sms' ? 'text-slate-100' : 'text-slate-700'}">${escapeHtml(message)}</p>
+          </div>
+          <button type="button" class="shrink-0 rounded p-0.5 opacity-60 transition hover:opacity-100" aria-label="Dismiss notification">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      `;
+
+      const closeBtn = toast.querySelector('button');
+      const removeToast = () => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'opacity 180ms ease, transform 180ms ease';
+        setTimeout(() => toast.remove(), 200);
+      };
+      closeBtn.addEventListener('click', removeToast);
+
+      container.appendChild(toast);
+      setTimeout(removeToast, tone === 'sms' ? 8000 : 5000);
+    }
+
+    /* =====================================================================
+     * INIT & EVENT LISTENERS
+     * ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyConfigToDOM();
+      renderFamilyFunnel();
+      renderCaregiverFunnel();
+      updatePipelineUI();
+
+      // Drawer triggers
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+      // Simulate Missed-Call Text-Back
+      document.getElementById('simulate-missed-call-btn').addEventListener('click', async () => {
+        const autoText = `Missed call from (612) 555-0148 — Auto-text sent: "Hi, this is ${CONFIG.AGENCY_NAME}! Sorry we missed your call. Reply here or tap to request a fast callback."`;
+        showToast('Missed-Call Text-Back Triggered', autoText, 'sms');
+        await sendToWebhook({
+          event: 'missed_call_text_back_simulated',
+          callerNumber: '(612) 555-0148',
+          autoTextMessage: autoText
+        });
+      });
+
+      // Reset session leads (keeps sample rows)
+      document.getElementById('clear-session-btn').addEventListener('click', () => {
+        state.pipeline = state.pipeline.filter((item) => item.isSample);
+        state.sessionLeadCount = 0;
+        updatePipelineUI();
+        showToast('Session Reset', 'Cleared test leads created in this session (sample rows kept).', 'info');
+      });
+
+      // Privacy Modal triggers
+      document.getElementById('open-privacy-btn').addEventListener('click', openPrivacyModal);
+      document.getElementById('close-privacy-btn').addEventListener('click', closePrivacyModal);
+      document.getElementById('privacy-done-btn').addEventListener('click', closePrivacyModal);
+      document.getElementById('privacy-backdrop').addEventListener('click', closePrivacyModal);
+
+      // Escape key closes drawer / modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closePrivacyModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
