@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedarbrook Home Care — Owner Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#FAF8F5', dark: '#F2EEE8' },
+            navy: { DEFAULT: '#16324F', light: '#234A70', soft: '#EEF3F8' },
+            sage: { DEFAULT: '#2A7B6F', hover: '#216258', soft: '#EAF4F2', border: '#CBE3DF' },
+            amberbrand: { DEFAULT: '#9A6324', soft: '#FEF4E6', border: '#F2D5AE' },
+            plum: { DEFAULT: '#5B4B8A', soft: '#F3F0FA', border: '#DCD4EE' }
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 2px 10px -3px rgba(22, 50, 79, 0.08)',
+            drawer: '-12px 0 36px -12px rgba(22, 50, 79, 0.2)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #16324F;
+      background-color: #FAF8F5;
+    }
+    .font-serif-heading { font-family: 'Lora', Georgia, Cambria, serif; }
+    .kanban-col.drag-over {
+      border-color: #2A7B6F;
+      background-color: #EAF4F2;
+    }
+    .lead-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .lead-card:hover {
+      border-color: #CBE3DF;
+      box-shadow: 0 6px 18px -6px rgba(22, 50, 79, 0.12);
+    }
+    .lead-card.dragging {
+      opacity: 0.55;
+      transform: rotate(1deg) scale(0.99);
+    }
+    .drawer-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.25s ease-out forwards;
+    }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream text-navy antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER                                                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5" />
+            <path d="M9.5 14.5h5" />
+            <path d="M12 12v5" />
+          </svg>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-serif-heading text-base font-semibold leading-tight text-navy sm:text-lg">
+              Cedarbrook Home Care — Owner Dashboard
+            </h1>
+            <span class="rounded-full border border-sage-border bg-sage-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-sage">
+              Demo View
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500">Live sync from <code class="font-mono text-navy">index.html</code> via browser storage</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-stone-200 bg-cream px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-navy hover:bg-navy-soft sm:text-sm">
+          &larr; Public Website
+        </a>
+        <button id="open-add-modal-btn" type="button" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-sage px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sage-hover sm:text-sm">
+          + Add Test Record
+        </button>
+        <button id="reset-demo-btn" type="button" class="inline-flex min-h-[40px] items-center rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 sm:text-sm">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+    <!-- ===================================================================== -->
+    <!-- AT-A-GLANCE SUMMARY ROW (4 CLEAN CARDS)                               -->
+    <!-- ===================================================================== -->
+    <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Pipeline summary">
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-card sm:p-5">
+        <p class="text-xs font-medium text-stone-500">New Client Requests</p>
+        <p id="kpi-clients" class="font-serif-heading mt-1.5 text-2xl font-semibold text-navy sm:text-3xl">0</p>
+        <p id="kpi-staffing-sub" class="mt-0.5 text-[11px] text-amberbrand">0 need staffing</p>
+      </div>
+
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-card sm:p-5">
+        <p class="text-xs font-medium text-stone-500">Qualified Caregivers</p>
+        <p id="kpi-caregivers" class="font-serif-heading mt-1.5 text-2xl font-semibold text-navy sm:text-3xl">0</p>
+        <p class="mt-0.5 text-[11px] text-stone-500">Active caregiver pipeline</p>
+      </div>
+
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-card sm:p-5">
+        <p class="text-xs font-medium text-stone-500">Calls / Interviews</p>
+        <p id="kpi-scheduled" class="font-serif-heading mt-1.5 text-2xl font-semibold text-navy sm:text-3xl">0</p>
+        <p id="kpi-referrals-sub" class="mt-0.5 text-[11px] text-plum">0 referral partners active</p>
+      </div>
+
+      <div class="rounded-2xl border border-sage-border bg-sage-soft p-4 shadow-card sm:p-5">
+        <p class="text-xs font-medium text-sage">Response Time</p>
+        <p class="font-serif-heading mt-1.5 text-2xl font-semibold text-navy sm:text-3xl">&lt; 1 min</p>
+        <p class="mt-0.5 text-[11px] text-stone-600">Sample auto-text benchmark</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PIPELINE TABS & MISSED-CALL SIMULATOR                                 -->
+    <!-- ===================================================================== -->
+    <section class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <!-- Filter Pills / Tabs -->
+      <div class="inline-flex flex-wrap rounded-xl border border-stone-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Filter pipeline">
+        <button type="button" data-filter="All" class="filter-pill min-h-[38px] rounded-lg bg-navy px-3.5 py-1.5 text-xs font-semibold text-white transition sm:text-sm" role="tab" aria-selected="true">
+          All (<span id="count-all">0</span>)
+        </button>
+        <button type="button" data-filter="Client" class="filter-pill min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:text-navy sm:text-sm" role="tab" aria-selected="false">
+          Client Leads (<span id="count-client">0</span>)
+        </button>
+        <button type="button" data-filter="Caregiver" class="filter-pill min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:text-navy sm:text-sm" role="tab" aria-selected="false">
+          Caregiver Applicants (<span id="count-caregiver">0</span>)
+        </button>
+        <button type="button" data-filter="Referral" class="filter-pill min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:text-navy sm:text-sm" role="tab" aria-selected="false">
+          Referral Partners (<span id="count-referral">0</span>)
+        </button>
+      </div>
+
+      <button id="header-simulate-btn" type="button" class="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-sage-border bg-white px-3.5 py-2 text-xs font-semibold text-sage shadow-sm transition hover:bg-sage-soft sm:text-sm">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+        </svg>
+        Simulate Missed-Call Text-Back
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- KANBAN PIPELINE BOARD                                                 -->
+    <!-- ===================================================================== -->
+    <section id="kanban-board" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" aria-label="Pipeline columns">
+      <!-- Populated by JS -->
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LEAD DETAIL SLIDE-OVER DRAWER                                         -->
+  <!-- ===================================================================== -->
+  <div id="detail-overlay" class="pointer-events-none fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="detail-name">
+    <div id="detail-backdrop" class="drawer-backdrop absolute inset-0 bg-navy/40 opacity-0 backdrop-blur-[2px]"></div>
+    <aside id="detail-panel" class="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-lg translate-x-full flex-col bg-white shadow-drawer">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-200 bg-navy px-5 py-4 text-white sm:px-6">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="detail-type-badge" class="rounded bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal-200">Client</span>
+            <span id="detail-staffing-badge" class="hidden rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">Needs Staffing</span>
+            <span id="detail-sample-badge" class="hidden rounded border border-white/25 px-2 py-0.5 text-[10px] font-medium text-stone-200">Sample</span>
+          </div>
+          <h2 id="detail-name" class="font-serif-heading mt-1 truncate text-xl font-semibold">Record Name</h2>
+          <p id="detail-meta" class="mt-0.5 text-xs text-stone-300"></p>
+        </div>
+        <button id="close-detail-btn" type="button" class="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg text-stone-300 transition hover:bg-white/10 hover:text-white" aria-label="Close record details">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+        <!-- Stage Switcher -->
+        <div>
+          <label for="detail-stage-select" class="block text-xs font-semibold uppercase tracking-wider text-stone-500">Pipeline Stage</label>
+          <select id="detail-stage-select" class="mt-1.5 min-h-[46px] w-full rounded-xl border border-stone-300 bg-cream px-3.5 py-2.5 text-sm font-semibold text-navy focus:border-sage focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/20">
+            <option value="new">New Request</option>
+            <option value="contacted">Contacted</option>
+            <option value="scheduled">Scheduled / Interview</option>
+            <option value="enrolled">Enrolled / Hired</option>
+          </select>
+        </div>
+
+        <!-- Key Details Card -->
+        <div class="grid grid-cols-2 gap-3 rounded-2xl border border-stone-200 bg-cream p-4 text-xs">
+          <div>
+            <p class="font-medium text-stone-500">Phone</p>
+            <a id="detail-phone" href="#" class="mt-0.5 block text-sm font-semibold text-navy underline decoration-stone-300 underline-offset-2 hover:text-sage"></a>
+          </div>
+          <div>
+            <p class="font-medium text-stone-500">Source</p>
+            <p id="detail-source" class="mt-0.5 text-sm font-semibold text-navy"></p>
+          </div>
+          <div>
+            <p id="detail-tag-label" class="font-medium text-stone-500">Plan / Qualification</p>
+            <p id="detail-tag" class="mt-0.5 text-sm font-semibold text-sage"></p>
+          </div>
+          <div>
+            <p id="detail-window-label" class="font-medium text-stone-500">Callback Window</p>
+            <p id="detail-window" class="mt-0.5 text-sm font-semibold text-navy"></p>
+          </div>
+          <div id="detail-guardian-row" class="col-span-2 hidden border-t border-stone-200 pt-2.5">
+            <p id="detail-guardian-label" class="font-medium text-stone-500">Family / Guardian Contact</p>
+            <p id="detail-guardian" class="mt-0.5 text-sm font-medium text-navy"></p>
+          </div>
+          <div class="col-span-2 border-t border-stone-200 pt-2.5">
+            <p class="font-medium text-stone-500">Details</p>
+            <p id="detail-secondary" class="mt-0.5 text-sm text-stone-700"></p>
+          </div>
+        </div>
+
+        <!-- Staffing Match Preview (Shown for Needs Staffing Clients) -->
+        <div id="staffing-match-card" class="hidden rounded-2xl border border-amberbrand-border bg-amberbrand-soft p-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amberbrand">Staffing Match Preview</p>
+            <span class="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-amberbrand">Agency Staffing</span>
+          </div>
+          <p class="mt-1 text-xs text-stone-600">Matching criteria used to pair this client with an available staffed caregiver:</p>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl border border-amberbrand-border/70 bg-white p-2.5">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Credentials</p>
+              <p id="match-credentials" class="mt-0.5 font-semibold text-navy">PCA / CFSS or CNA</p>
+            </div>
+            <div class="rounded-xl border border-amberbrand-border/70 bg-white p-2.5">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Proximity</p>
+              <p id="match-proximity" class="mt-0.5 font-semibold text-navy">Within 10 mi (Metro)</p>
+            </div>
+            <div class="rounded-xl border border-amberbrand-border/70 bg-white p-2.5">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Language / Prefs</p>
+              <p id="match-language" class="mt-0.5 font-semibold text-navy">Confirm on intake call</p>
+            </div>
+            <div class="rounded-xl border border-amberbrand-border/70 bg-white p-2.5">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Availability</p>
+              <p id="match-availability" class="mt-0.5 font-semibold text-navy">Morning shifts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinator Notes -->
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="detail-notes" class="text-xs font-semibold uppercase tracking-wider text-stone-500">Coordinator Notes</label>
+            <span id="notes-saved-hint" class="text-[11px] font-medium text-sage opacity-0 transition-opacity">Saved</span>
+          </div>
+          <textarea id="detail-notes" rows="4" placeholder="Add call notes, waiver details, caregiver preferences, or next follow-up date..." class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm leading-relaxed text-navy placeholder:text-stone-400 focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/20"></textarea>
+        </div>
+
+        <!-- Auto-SMS Preview -->
+        <div class="rounded-2xl border border-sage-border bg-sage-soft p-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-sage">Auto-SMS Preview</p>
+            <span class="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-sage">Simulated</span>
+          </div>
+          <div class="mt-2.5 rounded-2xl rounded-tl-sm bg-white p-3.5 text-xs leading-relaxed text-navy shadow-sm">
+            <p id="detail-sms-text"></p>
+          </div>
+          <button id="drawer-simulate-btn" type="button" class="mt-3 min-h-[42px] w-full rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-navy-light">
+            Simulate Missed-Call Text-Back
+          </button>
+        </div>
+
+        <!-- Delete Record -->
+        <div class="border-t border-stone-200 pt-4">
+          <button id="delete-lead-btn" type="button" class="text-xs font-semibold text-rose-700 underline decoration-rose-300 underline-offset-4 transition hover:text-rose-800">
+            Remove this record from demo board
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD TEST RECORD MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-modal="true" role="dialog" aria-labelledby="add-modal-title">
+    <div id="add-backdrop" class="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h2 id="add-modal-title" class="font-serif-heading text-lg font-semibold text-navy">Add Test Record</h2>
+        <button id="close-add-btn" type="button" class="flex h-9 w-9 items-center justify-center rounded-lg text-stone-400 hover:bg-stone-100 hover:text-navy" aria-label="Close modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="add-lead-form" class="mt-4 space-y-4">
+        <div>
+          <label for="add-type" class="block text-xs font-semibold text-navy">Record Type</label>
+          <select id="add-type" class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-cream px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none">
+            <option value="Client">Client Lead</option>
+            <option value="Caregiver">Caregiver Applicant</option>
+            <option value="Referral">Referral Partner</option>
+          </select>
+        </div>
+
+        <div id="add-staffing-wrap">
+          <label for="add-staffing" class="block text-xs font-semibold text-navy">Staffing Status</label>
+          <select id="add-staffing" class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none">
+            <option value="Needs Staffing">Needs Staffing (agency assigns caregiver)</option>
+            <option value="Has Own Caregiver">Has Own Caregiver (family/friend)</option>
+            <option value="Not Sure Yet">Not Sure Yet</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="add-name" class="block text-xs font-semibold text-navy">Name</label>
+            <input id="add-name" type="text" required placeholder="e.g., Robert N." class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none" />
+          </div>
+          <div>
+            <label for="add-phone" class="block text-xs font-semibold text-navy">Phone</label>
+            <input id="add-phone" type="tel" required placeholder="(612) 555-0133" class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label id="add-tag-lbl" for="add-tag" class="block text-xs font-semibold text-navy">Insurance / Plan</label>
+            <input id="add-tag" type="text" placeholder="UCare" value="UCare" class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none" />
+          </div>
+          <div>
+            <label id="add-win-lbl" for="add-window" class="block text-xs font-semibold text-navy">Callback Window</label>
+            <input id="add-window" type="text" placeholder="Afternoon" value="Afternoon" class="mt-1 min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-navy focus:border-sage focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-add-btn" type="button" class="min-h-[42px] rounded-xl border border-stone-300 px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100">
+            Cancel
+          </button>
+          <button type="submit" class="min-h-[42px] rounded-xl bg-sage px-5 py-2 text-xs font-semibold text-white hover:bg-sage-hover">
+            Add to Pipeline
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 left-4 right-4 z-[60] flex flex-col items-center gap-2 sm:left-auto sm:right-6 sm:max-w-sm sm:items-end" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'cedarbrook_leads_v1';
+
+    const STAGES = [
+      { id: 'new', title: 'New Request', accent: 'bg-navy text-white' },
+      { id: 'contacted', title: 'Contacted', accent: 'bg-navy-light text-white' },
+      { id: 'scheduled', title: 'Scheduled / Interview', accent: 'bg-sage text-white' },
+      { id: 'enrolled', title: 'Enrolled / Hired', accent: 'bg-emerald-700 text-white' }
+    ];
+
+    const SAMPLE_LEADS = [
+      {
+        id: 'sample-client-1',
+        isSample: true,
+        type: 'Client',
+        stage: 'new',
+        name: 'Margaret Davis (Sample)',
+        phone: '(612) 555-0142',
+        tag: 'UCare',
+        staffingStatus: 'Needs Staffing',
+        secondaryTag: 'Daily personal support, Meals & housekeeping',
+        window: 'Morning',
+        whoFor: 'Older adult living at home',
+        guardianContact: 'Karen Davis (Daughter) · (612) 555-0142',
+        source: 'Website Form',
+        matchCriteria: {
+          credentials: 'PCA / CFSS or CNA',
+          proximity: 'Bloomington (~6 mi)',
+          language: 'English (female pref.)',
+          availability: 'Weekday mornings, 9a–1p'
+        },
+        createdAt: new Date(Date.now() - 1000 * 60 * 32).toISOString(),
+        notes: 'Daughter requested morning PCA visits near Bloomington. Agency to staff caregiver.'
+      },
+      {
+        id: 'sample-cg-1',
+        isSample: true,
+        type: 'Caregiver',
+        stage: 'new',
+        name: 'Amina Hassan (Sample)',
+        phone: '(651) 555-0188',
+        tag: 'Qualified Caregiver',
+        secondaryTag: 'Evenings, Weekends',
+        window: 'Current PCA or CNA',
+        whoFor: 'Reliable transportation',
+        source: 'Website Form',
+        createdAt: new Date(Date.now() - 1000 * 60 * 85).toISOString(),
+        notes: 'Prefers shifts near Brooklyn Center or Shoreview. Speaks English and Somali.'
+      },
+      {
+        id: 'sample-client-2',
+        isSample: true,
+        type: 'Client',
+        stage: 'contacted',
+        name: 'Thomas Olson (Sample)',
+        phone: '(763) 555-0165',
+        tag: 'Blue Plus',
+        staffingStatus: 'Has Own Caregiver',
+        secondaryTag: 'Overnight care, Companionship & outings',
+        window: 'Afternoon',
+        whoFor: 'Adult with waiver services',
+        guardianContact: 'Linda Olson (Spouse) · (763) 555-0165',
+        source: 'Referral: North Memorial',
+        createdAt: new Date(Date.now() - 1000 * 60 * 240).toISOString(),
+        notes: 'Spouse plans to onboard as preferred caregiver. Checking county CFSS assessment date.'
+      },
+      {
+        id: 'sample-cg-2',
+        isSample: true,
+        type: 'Caregiver',
+        stage: 'scheduled',
+        name: 'David Kim (Sample)',
+        phone: '(952) 555-0194',
+        tag: 'Qualified Caregiver',
+        secondaryTag: 'Days, Weekends',
+        window: 'Prior caregiving experience',
+        whoFor: 'Reliable transportation',
+        source: 'Website Form',
+        createdAt: new Date(Date.now() - 1000 * 60 * 480).toISOString(),
+        notes: '15-minute phone interview booked for tomorrow at 10:30 AM.'
+      },
+      {
+        id: 'sample-ref-1',
+        isSample: true,
+        type: 'Referral',
+        stage: 'contacted',
+        name: 'Rachel Nguyen (Sample)',
+        phone: '(763) 555-0114',
+        tag: 'Hospital Discharge Planner',
+        secondaryTag: 'North Memorial Health · 3 clients referred',
+        window: 'Tue / Thu mornings',
+        whoFor: 'Transitional Care Unit',
+        guardianContact: 'Discharge Desk · discharge-sample@example.org',
+        source: 'Partner Outreach',
+        createdAt: new Date(Date.now() - 1000 * 60 * 320).toISOString(),
+        notes: 'Sends post-discharge referrals in Robbinsdale & Brooklyn Center directly into Client Leads.'
+      },
+      {
+        id: 'sample-ref-2',
+        isSample: true,
+        type: 'Referral',
+        stage: 'enrolled',
+        name: 'Marcus Bell (Sample)',
+        phone: '(612) 555-0177',
+        tag: 'County Case Manager',
+        secondaryTag: 'Hennepin County Waivers · 2 clients referred',
+        window: 'Email preferred',
+        whoFor: 'CADI & Elderly Waiver Unit',
+        guardianContact: 'Waiver Intake · casemgmt-sample@example.org',
+        source: 'Partner Network',
+        createdAt: new Date(Date.now() - 1000 * 60 * 1440).toISOString(),
+        notes: 'Active partner routing MN Medicaid / waiver clients who need reliable caregiver staffing.'
+      }
+    ];
+
+    let leads = [];
+    let activeFilter = 'All';
+    let activeLeadId = null;
+    let draggedLeadId = null;
+    let noteSaveTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function relativeTime(iso) {
+      const diffMin = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+      if (diffMin < 1) return 'Just now';
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const hrs = Math.round(diffMin / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.round(hrs / 24)}d ago`;
+    }
+
+    function normalizeLead(item) {
+      if (!item) return item;
+      const copy = { ...item };
+      // Backward compatibility for legacy 'Family' records saved before Clients rename
+      if (copy.type === 'Family') {
+        copy.type = 'Client';
+      }
+      if (copy.type === 'Client') {
+        if (!copy.staffingStatus) copy.staffingStatus = 'Needs Staffing';
+        if (!copy.guardianContact) {
+          copy.guardianContact = copy.name ? `${copy.name} (Primary inquiry)` : 'Family / guardian contact pending';
+        }
+      }
+      return copy;
+    }
+
+    function loadLeads() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(normalizeLead);
+          }
+        }
+      } catch (e) {
+        console.info('Could not read localStorage:', e);
+      }
+      return SAMPLE_LEADS.map((l) => ({ ...l }));
+    }
+
+    function saveLeads() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+      } catch (e) {
+        console.info('Could not persist to localStorage:', e);
+      }
+    }
+
+    function staffingBadgeClass(status) {
+      if (status === 'Has Own Caregiver') return 'border-sage-border bg-sage-soft text-sage';
+      if (status === 'Not Sure Yet') return 'border-stone-200 bg-stone-100 text-stone-600';
+      return 'border-amberbrand-border bg-amberbrand-soft text-amberbrand';
+    }
+
+    function typeBadgeMeta(type) {
+      if (type === 'Client') return { label: 'Client', cls: 'bg-navy-soft text-navy' };
+      if (type === 'Referral') return { label: 'Partner', cls: 'bg-plum-soft text-plum' };
+      return { label: 'Caregiver', cls: 'bg-sage-soft text-sage' };
+    }
+
+    function buildSmsPreview(lead) {
+      const first = (lead.name || 'there').split(' ')[0];
+      if (lead.type === 'Client') {
+        const staffingNote = lead.staffingStatus === 'Has Own Caregiver'
+          ? 'We can also walk through onboarding your preferred caregiver.'
+          : 'We’ll review caregiver availability in your area.';
+        return `Hi ${first}, thank you for contacting Cedarbrook Home Care! A local coordinator will call you during your ${(lead.window || 'preferred').toLowerCase()} window. ${staffingNote} Reply STOP to opt out.`;
+      }
+      if (lead.type === 'Referral') {
+        return `Hi ${first}, thanks for connecting with Cedarbrook Home Care! Please reply anytime with client referral needs and we’ll respond promptly with staffing availability. Reply STOP to opt out.`;
+      }
+      return `Hi ${first}, thanks for applying with Cedarbrook Home Care! We received your availability (${lead.secondaryTag}) and will text you interview times shortly. Reply STOP to opt out.`;
+    }
+
+    function getFilteredLeads() {
+      if (activeFilter === 'All') return leads;
+      return leads.filter((l) => l.type === activeFilter);
+    }
+
+    function renderKPIs() {
+      const newClients = leads.filter((l) => l.type === 'Client' && l.stage === 'new').length;
+      const needStaffing = leads.filter((l) => l.type === 'Client' && l.staffingStatus === 'Needs Staffing').length;
+      const qualCaregivers = leads.filter((l) => l.type === 'Caregiver' && (l.tag || '').toLowerCase().includes('qualified')).length;
+      const scheduled = leads.filter((l) => l.stage === 'scheduled').length;
+      const referrals = leads.filter((l) => l.type === 'Referral').length;
+
+      document.getElementById('kpi-clients').textContent = String(newClients);
+      document.getElementById('kpi-staffing-sub').textContent = `${needStaffing} need staffing`;
+      document.getElementById('kpi-caregivers').textContent = String(qualCaregivers);
+      document.getElementById('kpi-scheduled').textContent = String(scheduled);
+      document.getElementById('kpi-referrals-sub').textContent = `${referrals} referral partner${referrals === 1 ? '' : 's'} active`;
+
+      document.getElementById('count-all').textContent = String(leads.length);
+      document.getElementById('count-client').textContent = String(leads.filter((l) => l.type === 'Client').length);
+      document.getElementById('count-caregiver').textContent = String(leads.filter((l) => l.type === 'Caregiver').length);
+      document.getElementById('count-referral').textContent = String(referrals);
+    }
+
+    function renderBoard() {
+      renderKPIs();
+      const board = document.getElementById('kanban-board');
+      const filtered = getFilteredLeads();
+
+      board.innerHTML = STAGES.map((stage, sIdx) => {
+        const colLeads = filtered.filter((l) => l.stage === stage.id);
+        return `
+          <div class="kanban-col flex min-h-[260px] flex-col rounded-2xl border border-stone-200 bg-cream-dark/60 p-3 transition" data-stage="${stage.id}">
+            <div class="mb-3 flex items-center justify-between px-1">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-navy">${escapeHtml(stage.title)}</h2>
+              <span class="inline-flex min-w-[24px] items-center justify-center rounded-full px-2 py-0.5 text-[11px] font-bold ${stage.accent}">
+                ${colLeads.length}
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col gap-3">
+              ${colLeads.length === 0 ? `
+                <div class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-stone-300 px-3 py-8 text-center text-xs text-stone-400">
+                  No records in this stage
+                </div>
+              ` : colLeads.map((lead) => {
+                const badge = typeBadgeMeta(lead.type);
+                const isClient = lead.type === 'Client';
+                const isReferral = lead.type === 'Referral';
+                return `
+                  <article draggable="true" data-lead-id="${escapeHtml(lead.id)}" class="lead-card cursor-pointer rounded-xl border border-stone-200 bg-white p-3.5 shadow-card">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="truncate text-sm font-semibold text-navy">${escapeHtml(lead.name)}</span>
+                          ${lead.isSample ? '<span class="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-500">Sample</span>' : ''}
+                        </div>
+                        <p class="mt-0.5 text-xs text-stone-500">${escapeHtml(lead.phone)} · ${relativeTime(lead.createdAt)}</p>
+                      </div>
+                      <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${badge.cls}">
+                        ${escapeHtml(badge.label)}
+                      </span>
+                    </div>
+
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      ${isClient && lead.staffingStatus ? `
+                        <span class="rounded-md border px-2 py-0.5 text-[11px] font-semibold ${staffingBadgeClass(lead.staffingStatus)}">
+                          ${escapeHtml(lead.staffingStatus)}
+                        </span>
+                      ` : ''}
+                      <span class="rounded-md border ${isClient ? 'border-stone-200 bg-cream text-navy' : isReferral ? 'border-plum-border bg-plum-soft text-plum' : 'border-sage-border bg-sage-soft text-sage'} px-2 py-0.5 text-[11px] font-medium">
+                        ${escapeHtml(lead.tag)}
+                      </span>
+                      <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] text-stone-600">
+                        ${escapeHtml(lead.window)}
+                      </span>
+                    </div>
+
+                    ${isClient && lead.guardianContact ? `
+                      <p class="mt-2 line-clamp-1 text-[11px] text-stone-600">
+                        <span class="font-medium text-stone-500">Contact:</span> ${escapeHtml(lead.guardianContact)}
+                      </p>
+                    ` : ''}
+
+                    <p class="mt-1 line-clamp-1 text-[11px] text-stone-500">
+                      ${escapeHtml(lead.secondaryTag)} · ${escapeHtml(lead.source)}
+                    </p>
+
+                    <div class="mt-3 flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5">
+                      <button type="button" data-move="prev" data-id="${escapeHtml(lead.id)}" ${sIdx === 0 ? 'disabled' : ''} class="min-h-[32px] rounded-lg px-2 py-1 text-[11px] font-semibold transition ${sIdx === 0 ? 'cursor-not-allowed text-stone-300' : 'text-stone-600 hover:bg-stone-100 hover:text-navy'}">
+                        &larr; Back
+                      </button>
+                      <button type="button" data-move="next" data-id="${escapeHtml(lead.id)}" ${sIdx === STAGES.length - 1 ? 'disabled' : ''} class="min-h-[32px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${sIdx === STAGES.length - 1 ? 'cursor-not-allowed text-stone-300' : 'bg-sage-soft text-sage hover:bg-sage hover:text-white'}">
+                        Move &rarr;
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      board.querySelectorAll('.lead-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button[data-move]')) return;
+          openDetail(card.dataset.leadId);
+        });
+        card.addEventListener('dragstart', () => {
+          draggedLeadId = card.dataset.leadId;
+          card.classList.add('dragging');
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          draggedLeadId = null;
+          board.querySelectorAll('.kanban-col').forEach((c) => c.classList.remove('drag-over'));
+        });
+      });
+
+      board.querySelectorAll('button[data-move]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          const dir = btn.dataset.move === 'next' ? 1 : -1;
+          const lead = leads.find((l) => l.id === id);
+          if (!lead) return;
+          const idx = STAGES.findIndex((s) => s.id === lead.stage);
+          const nextIdx = Math.max(0, Math.min(STAGES.length - 1, idx + dir));
+          if (nextIdx !== idx) {
+            lead.stage = STAGES[nextIdx].id;
+            saveLeads();
+            renderBoard();
+            showToast('Stage Updated', `${lead.name} moved to ${STAGES[nextIdx].title}.`);
+          }
+        });
+      });
+
+      board.querySelectorAll('.kanban-col').forEach((col) => {
+        col.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          col.classList.add('drag-over');
+        });
+        col.addEventListener('dragleave', () => {
+          col.classList.remove('drag-over');
+        });
+        col.addEventListener('drop', (e) => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          if (!draggedLeadId) return;
+          const lead = leads.find((l) => l.id === draggedLeadId);
+          const targetStage = col.dataset.stage;
+          if (lead && lead.stage !== targetStage) {
+            lead.stage = targetStage;
+            saveLeads();
+            renderBoard();
+            const stageTitle = STAGES.find((s) => s.id === targetStage)?.title || targetStage;
+            showToast('Stage Updated', `${lead.name} moved to ${stageTitle}.`);
+          }
+        });
+      });
+    }
+
+    function openDetail(id) {
+      const lead = leads.find((l) => l.id === id);
+      if (!lead) return;
+      activeLeadId = id;
+
+      const isClient = lead.type === 'Client';
+      const isReferral = lead.type === 'Referral';
+
+      document.getElementById('detail-type-badge').textContent = isReferral ? 'Referral Partner' : lead.type;
+      document.getElementById('detail-sample-badge').classList.toggle('hidden', !lead.isSample);
+
+      const staffingBadge = document.getElementById('detail-staffing-badge');
+      if (isClient && lead.staffingStatus) {
+        staffingBadge.textContent = lead.staffingStatus;
+        staffingBadge.className = 'rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ' +
+          (lead.staffingStatus === 'Has Own Caregiver'
+            ? 'bg-emerald-500/25 text-emerald-100'
+            : lead.staffingStatus === 'Not Sure Yet'
+              ? 'bg-white/20 text-stone-100'
+              : 'bg-amber-400/25 text-amber-100');
+        staffingBadge.classList.remove('hidden');
+      } else {
+        staffingBadge.classList.add('hidden');
+      }
+
+      document.getElementById('detail-name').textContent = lead.name;
+      document.getElementById('detail-meta').textContent = `Added ${relativeTime(lead.createdAt)} · ${lead.source}`;
+      document.getElementById('detail-stage-select').value = lead.stage;
+
+      const phoneLink = document.getElementById('detail-phone');
+      phoneLink.textContent = lead.phone;
+      phoneLink.href = 'tel:' + lead.phone.replace(/\D/g, '');
+
+      document.getElementById('detail-source').textContent = lead.source;
+      document.getElementById('detail-tag-label').textContent = isClient
+        ? 'Insurance / Plan'
+        : isReferral
+          ? 'Partner Role'
+          : 'Qualification';
+      document.getElementById('detail-tag').textContent = lead.tag;
+      document.getElementById('detail-window-label').textContent = isClient
+        ? 'Callback Window'
+        : isReferral
+          ? 'Best Contact Time'
+          : 'Experience';
+      document.getElementById('detail-window').textContent = lead.window;
+
+      const guardianRow = document.getElementById('detail-guardian-row');
+      if (lead.guardianContact) {
+        document.getElementById('detail-guardian-label').textContent = isReferral ? 'Organization Contact' : 'Family / Guardian Contact';
+        document.getElementById('detail-guardian').textContent = lead.guardianContact;
+        guardianRow.classList.remove('hidden');
+      } else {
+        guardianRow.classList.add('hidden');
+      }
+
+      document.getElementById('detail-secondary').textContent = `${lead.whoFor} · ${lead.secondaryTag}`;
+
+      // Show Staffing Match preview for Needs Staffing clients
+      const matchCard = document.getElementById('staffing-match-card');
+      if (isClient && lead.staffingStatus === 'Needs Staffing') {
+        const mc = lead.matchCriteria || {};
+        document.getElementById('match-credentials').textContent = mc.credentials || 'PCA / CFSS or CNA';
+        document.getElementById('match-proximity').textContent = mc.proximity || 'Twin Cities Metro (~10 mi)';
+        document.getElementById('match-language').textContent = mc.language || 'Confirm on intake call';
+        document.getElementById('match-availability').textContent = mc.availability || `${lead.window || 'Flexible'} shifts`;
+        matchCard.classList.remove('hidden');
+      } else {
+        matchCard.classList.add('hidden');
+      }
+
+      document.getElementById('detail-sms-text').textContent = buildSmsPreview(lead);
+      document.getElementById('detail-notes').value = lead.notes || '';
+      document.getElementById('notes-saved-hint').classList.add('opacity-0');
+
+      const overlay = document.getElementById('detail-overlay');
+      const backdrop = document.getElementById('detail-backdrop');
+      const panel = document.getElementById('detail-panel');
+      overlay.classList.remove('hidden', 'pointer-events-none');
+      document.body.classList.add('overflow-hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDetail() {
+      const overlay = document.getElementById('detail-overlay');
+      if (overlay.classList.contains('hidden')) return;
+      const backdrop = document.getElementById('detail-backdrop');
+      const panel = document.getElementById('detail-panel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        overlay.classList.add('hidden', 'pointer-events-none');
+        activeLeadId = null;
+      }, 240);
+    }
+
+    function showToast(title, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto w-full rounded-2xl border border-sage-border bg-white p-4 shadow-xl sm:w-80';
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-navy">${escapeHtml(title)}</p>
+            <p class="mt-0.5 text-xs leading-relaxed text-stone-600">${escapeHtml(message)}</p>
+          </div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.25s ease';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 260);
+      }, 4200);
+    }
+
+    function simulateMissedCall() {
+      const phone = '(612) 555-0192';
+      showToast(
+        'Missed-Call Text-Back Sent (Simulated)',
+        `Auto-SMS to ${phone}: "Hi, sorry we missed your call at Cedarbrook Home Care! How can we help today? Reply CARE to request a callback."`
+      );
+    }
+
+    function openAddModal() {
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('add-name').focus();
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById('add-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateAddModalFields(type) {
+      const staffingWrap = document.getElementById('add-staffing-wrap');
+      if (type === 'Client') {
+        staffingWrap.classList.remove('hidden');
+        document.getElementById('add-tag-lbl').textContent = 'Insurance / Plan';
+        document.getElementById('add-tag').value = 'UCare';
+        document.getElementById('add-win-lbl').textContent = 'Callback Window';
+        document.getElementById('add-window').value = 'Afternoon';
+      } else if (type === 'Referral') {
+        staffingWrap.classList.add('hidden');
+        document.getElementById('add-tag-lbl').textContent = 'Partner Role';
+        document.getElementById('add-tag').value = 'Discharge Planner';
+        document.getElementById('add-win-lbl').textContent = 'Best Contact Time';
+        document.getElementById('add-window').value = 'Weekday mornings';
+      } else {
+        staffingWrap.classList.add('hidden');
+        document.getElementById('add-tag-lbl').textContent = 'Qualification';
+        document.getElementById('add-tag').value = 'Qualified Caregiver';
+        document.getElementById('add-win-lbl').textContent = 'Experience';
+        document.getElementById('add-window').value = 'Current PCA or CNA';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      leads = loadLeads();
+      saveLeads();
+      renderBoard();
+
+      // Cross-tab live sync from index.html
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          leads = loadLeads();
+          renderBoard();
+          showToast('New Record Synced', 'A new submission just arrived from the public website.');
+        }
+      });
+
+      // Filter pills
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', String(active));
+            p.classList.toggle('bg-navy', active);
+            p.classList.toggle('text-white', active);
+            p.classList.toggle('text-stone-600', !active);
+          });
+          renderBoard();
+        });
+      });
+
+      // Drawer handlers
+      document.getElementById('close-detail-btn').addEventListener('click', closeDetail);
+      document.getElementById('detail-backdrop').addEventListener('click', closeDetail);
+
+      document.getElementById('detail-stage-select').addEventListener('change', (e) => {
+        const lead = leads.find((l) => l.id === activeLeadId);
+        if (!lead) return;
+        lead.stage = e.target.value;
+        saveLeads();
+        renderBoard();
+      });
+
+      document.getElementById('detail-notes').addEventListener('input', (e) => {
+        const lead = leads.find((l) => l.id === activeLeadId);
+        if (!lead) return;
+        lead.notes = e.target.value;
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(() => {
+          saveLeads();
+          const hint = document.getElementById('notes-saved-hint');
+          hint.classList.remove('opacity-0');
+          setTimeout(() => hint.classList.add('opacity-0'), 1400);
+        }, 250);
+      });
+
+      document.getElementById('delete-lead-btn').addEventListener('click', () => {
+        if (!activeLeadId) return;
+        leads = leads.filter((l) => l.id !== activeLeadId);
+        saveLeads();
+        closeDetail();
+        renderBoard();
+        showToast('Record Removed', 'The record has been removed from this demo board.');
+      });
+
+      // Simulated Missed-Call buttons
+      document.getElementById('header-simulate-btn').addEventListener('click', simulateMissedCall);
+      document.getElementById('drawer-simulate-btn').addEventListener('click', simulateMissedCall);
+
+      // Add Test Record modal
+      document.getElementById('open-add-modal-btn').addEventListener('click', openAddModal);
+      document.getElementById('close-add-btn').addEventListener('click', closeAddModal);
+      document.getElementById('cancel-add-btn').addEventListener('click', closeAddModal);
+      document.getElementById('add-backdrop').addEventListener('click', closeAddModal);
+
+      // Reset Demo Data
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        leads = SAMPLE_LEADS.map((l) => ({ ...l }));
+        saveLeads();
+        closeDetail();
+        renderBoard();
+        showToast('Demo Data Reset', 'Restored the 6 sample records (Clients, Caregivers & Referral Partners).');
+      });
+
+      document.getElementById('add-type').addEventListener('change', (e) => {
+        updateAddModalFields(e.target.value);
+      });
+
+      document.getElementById('add-lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('add-type').value;
+        const name = document.getElementById('add-name').value.trim();
+        const phone = document.getElementById('add-phone').value.trim();
+        const tag = document.getElementById('add-tag').value.trim() || (type === 'Client' ? 'UCare' : type === 'Referral' ? 'Discharge Planner' : 'Qualified Caregiver');
+        const win = document.getElementById('add-window').value.trim() || (type === 'Client' ? 'Afternoon' : type === 'Referral' ? 'Weekday mornings' : 'Current PCA or CNA');
+        const staffingStatus = document.getElementById('add-staffing').value;
+        if (!name || !phone) return;
+
+        const base = {
+          id: 'lead-' + Date.now(),
+          isSample: false,
+          type,
+          stage: 'new',
+          name,
+          phone,
+          tag,
+          window: win,
+          createdAt: new Date().toISOString(),
+          notes: ''
+        };
+
+        if (type === 'Client') {
+          leads.unshift({
+            ...base,
+            staffingStatus,
+            secondaryTag: 'Daily personal support',
+            whoFor: 'Older adult living at home',
+            guardianContact: `${name} (Primary inquiry)`,
+            source: 'Manual Test',
+            matchCriteria: staffingStatus === 'Needs Staffing'
+              ? {
+                  credentials: 'PCA / CFSS or CNA',
+                  proximity: 'Twin Cities Metro (~10 mi)',
+                  language: 'Confirm on intake call',
+                  availability: `${win} shifts`
+                }
+              : undefined
+          });
+        } else if (type === 'Referral') {
+          leads.unshift({
+            ...base,
+            secondaryTag: 'Local partner · 1 client referred',
+            whoFor: 'Community Care Partner',
+            guardianContact: 'Partner contact added manually',
+            source: 'Manual Test'
+          });
+        } else {
+          leads.unshift({
+            ...base,
+            secondaryTag: 'Days, Evenings',
+            whoFor: 'Reliable transportation',
+            source: 'Manual Test'
+          });
+        }
+
+        saveLeads();
+        renderBoard();
+        e.target.reset();
+        updateAddModalFields('Client');
+        closeAddModal();
+        showToast('Test Record Added', `${name} added to New Request.`);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetail();
+          closeAddModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
